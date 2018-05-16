@@ -1,1 +1,0 @@
-It appears that Github won't let you clone the wiki repo until you’ve manually edited a page on it.  \*sigh\*

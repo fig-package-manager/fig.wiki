@@ -1,0 +1,3 @@
+All the pages are in a single directory since the Github wiki has a single flat
+namespace across subdirectories.  Keeping file names unique across a bunch of
+directories would be a pain.
