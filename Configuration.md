@@ -33,6 +33,19 @@ published packages.
 A path to a [Log4r](http://log4r.rubyforge.org/) configuration file (YAML or
 XML).  Overridable via the `--log-config` command-line option.
 
+## "only compare file modification times to the microsecond"
+
+Boolean value.  Some environments truncate file modification times from
+nanoseconds to microseconds when copying them from one file to another.  This
+causes Fig to recopy files when it is not necessary.  Setting this option to
+`true` tells Fig to ignore sub-microsecond values in file modification times
+when determining whether files are out of date.
+
+Equivalent to the `--microsecond-only-file-modification-time-comparisons`
+command-line option.
+
+This is always turned on when running on macOS due to APFS behavior.
+
 ## "suppress warnings"
 
 An array of named warnings to turn off.  Values currently looked for are
