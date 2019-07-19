@@ -47,3 +47,30 @@ is always forced to be "`ignore`".
 Given the vagaries of NFS, if `$FIG_HOME` points to a directory on an NFS
 mount, locking may or may not work.  You may not be able to get a lock at all
 or you might think you're locking the directory when you really aren't.
+
+# Unexpected file updates
+
+If you run
+
+    fig --update-if-missing …
+
+and things get updated that you don't expect to be, especially if you see
+messages starting with "Overwriting …", you may be the victim of truncated file
+modification timestamps.
+
+Some filesystems only preserve or copy file modification times to the
+microsecond.  If Fig has to compare a modification timestamp on of those
+filesystems to a timestamp on another filesystem that preserves modification
+timestamps to the nanosecond, it will think that they are different and copy a
+file when it does not need to.
+
+You can force Fig to truncate modification times to the microsecond before
+comparing by using `--microsecond-only-file-modification-time-comparisons`
+command-line option or putting [`"only compare file modification times to the
+microsecond":
+true`](Configuration#only-compare-file-modification-times-to-the-microsecond)
+into your configuration.
+
+There is no need to use this option on macOS; it is always turned on on that
+O/S.  This is due to APFS chopping nanoseconds off of modification times, even
+on the same filesystem when using `cp -p …`.

@@ -155,6 +155,8 @@ Also, pay attention to [quoting and escaping rules](Command-line-quoting).
 
         --publish                    install package in $FIG_HOME and in remote repo
         --publish-local              install package only in $FIG_HOME
+        --publish-comment COMMENT    comment to include in published package
+        --publish-comment-file PATH  file to include as a comment in published package
         --force                      force-overwrite existing version of a package to the remote repo
         --suppress-vcs-comments-in-published-packages
                                      don't attempt to identify version control information when publishing
@@ -185,6 +187,8 @@ if the <code>[command](command)</code> statement has only one component.
         --clean                      remove package from $FIG_HOME
         --update-lock-response TYPE  what to do when update lock already exists
                                        (wait, fail, ignore, default is wait)
+        --microsecond-only-file-modification-time-comparisons
+                                     to deal with situations with truncated times; always on on macOS
 
 ## Output
 
