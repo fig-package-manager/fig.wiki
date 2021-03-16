@@ -23,6 +23,57 @@ one could get at that single value via
 
     fig --config something --suppress-all-includes --get CLASSPATH
 
+In a similar vein, one could look at values up to only direct dependencies,
+e.g.
+
+    fig --suppress-includes-beyond-package-depth 2 --get CLASSPATH
+
+Given package `beta/1.2.3`
+
+    config default
+        include :something
+    end
+
+    config something
+        path CLASSPATH=beta.jar
+    end
+
+and package `alpha/1.2.3`
+
+    config default
+        include :whatever
+        include beta/1.2.3
+    end
+
+    config whatever
+        path CLASSPATH=alpha.jar
+    end
+
+and an `application.fig` file
+
+    config default
+        path CLASSPATH=base.jar
+        include alpha/1.2.3
+    end
+
+then, running
+
+    fig --get CLASSPATH
+
+will give `beta.jar:alpha.jar:base.jar` and running
+
+    fig --suppress-includes-beyond-package-depth 2 --get CLASSPATH
+
+will give `alpha.jar:base.jar`.
+
+The value of `2` comes from there being 3 packages involved.  The 0th one is a
+synthetic package created internally by Fig to represent the command-line; the
+1st one is the `application.fig` file, and the 2nd one is the `alpha/1.2.3`
+dependency.  The 3rd level is the suppressed `beta/1.2.3` package.
+
+Note that traversal of `config` blocks within a package do not count towards
+the package depth restriction by `--suppress-includes-beyond-package-depth`.
+
 # `--list-variables`
 
 This gives you the environment variables and their values that Fig

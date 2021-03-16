@@ -47,6 +47,7 @@ Standard options (represented as "`[...]`" above):
 
       [-R | --suppress-retrieves] [--suppress-cleanup-of-retrieves]
       [--suppress-all-includes] [--suppress-cross-package-includes]
+      [--suppress-includes-beyond-package-depth COUNT]
 
       [--file PATH] [--no-file]
       [{-c | --config} CONFIG]
@@ -120,6 +121,8 @@ does.
         --suppress-all-includes      don't process include statements
         --suppress-cross-package-includes
                                      don't process includes of configs from other packages
+        --suppress-includes-beyond-package-depth DEPTH
+                                     only process includes to the package depth specified (you want 2 or greater)
 
 The following are equivalent to the statements by the same name in a [package
 definition file](Package-definition-file): <code>[add](add)</code>,
